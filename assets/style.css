@@ -1,0 +1,97 @@
+/* Panpat Games. Brand colours live here. */
+@font-face{font-family:"DM Sans";font-weight:400;font-display:swap;src:url(dmsans-400.woff2) format("woff2")}
+@font-face{font-family:"DM Sans";font-weight:700;font-display:swap;src:url(dmsans-700.woff2) format("woff2")}
+:root{
+  color-scheme:dark;
+  --ink:#101010; --white:#fff; --burst:#ff790d;
+  --midnight:#141e28; --ivory:#faf6ec; --terracotta:#b05232; --aegean:#346d70;
+  --quiet:#b9b9b9; --gutter:max(5vw,20px);
+}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--ink);color:var(--white);font:17px/1.6 "DM Sans",system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+.n{white-space:nowrap}
+img,svg{display:block;max-width:100%}
+a{color:inherit}
+a:focus-visible,summary:focus-visible{outline:3px solid var(--burst);outline-offset:4px;border-radius:4px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+
+/* Buttons */
+.links{display:flex;flex-wrap:wrap;gap:12px;margin:0;padding:0;list-style:none}
+.links a{display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:0 16px;border-radius:14px;font-weight:700;text-decoration:none;border:2px solid #3b3b3b;transition:background .15s,border-color .15s,color .15s}
+.links a:hover{border-color:var(--burst);background:var(--burst);color:var(--ink)}
+.links svg{width:20px;height:20px;flex:none;fill:currentColor}
+.links .main{background:var(--burst);border-color:var(--burst);color:var(--ink)}
+.links .main:hover{background:#fff;border-color:#fff}
+
+/* Home: studio */
+.studio{position:relative;min-height:min(74svh,680px);display:grid;align-content:center;justify-items:end;padding:64px var(--gutter);overflow:hidden}
+.studio>.mark{position:absolute;left:4vw;top:50%;translate:0 -50%;width:min(43vw,620px);height:auto}
+.studio>div{position:relative;width:min(560px,100%)}
+.studio .logo{width:92%;height:auto;margin-left:-3%}
+.studio p{font-size:clamp(20px,2.2vw,25px);line-height:1.4;margin:22px 0 28px;max-width:26em}
+.shard{transform-origin:418px 436px;animation:pop 5s cubic-bezier(.3,1.6,.5,1) infinite}
+@keyframes pop{0%,88%,100%{transform:none}92%{transform:translate(16px,-17px) scale(1.12)}}
+
+/* Home: game */
+.game{position:relative;background:var(--midnight);color:var(--ivory)}
+.game .copy{padding:clamp(72px,9vw,130px) var(--gutter);display:grid;justify-items:center;text-align:center}
+.game img{width:min(720px,86vw);height:auto}
+.game p{font-size:clamp(18px,2vw,22px);line-height:1.45;margin:26px 0 24px;max-width:30em}
+.game .links{justify-content:center}
+.game .links a{border-color:rgba(250,246,236,.45);background:rgba(20,30,40,.55)}
+.game .links a:hover{background:var(--ivory);border-color:var(--ivory);color:var(--midnight)}
+.game .links .main{background:var(--ivory);border-color:var(--ivory);color:var(--midnight)}
+.game .links .main:hover{background:var(--terracotta);border-color:var(--terracotta);color:#fff}
+
+/* Home: social tiles */
+.follow{background:var(--ink);padding:clamp(64px,8vw,110px) var(--gutter);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.7fr);gap:40px clamp(32px,6vw,96px);align-items:center}
+.follow h2{font-size:clamp(40px,5vw,64px);line-height:1;margin:0 0 16px}
+.follow p{margin:0;color:var(--quiet);font-size:18px;max-width:19em}
+.follow ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:3px}
+.follow a{display:grid;place-items:center;aspect-ratio:1;background:#1c1c1c;color:#8a8a8a;transition:background .15s,color .15s,scale .15s}
+.follow svg{width:30%;height:auto;fill:currentColor}
+.follow a:hover,.follow a:focus-visible{position:relative;z-index:1;scale:1.06;color:#fff}
+.follow .instagram:is(:hover,:focus-visible){background:#d62976}
+.follow .x:is(:hover,:focus-visible){background:#fff;color:#000}
+.follow .linkedin:is(:hover,:focus-visible){background:#0a66c2}
+.follow .reddit:is(:hover,:focus-visible){background:#ff4500}
+@media(max-width:820px){.follow{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:520px){.follow ul{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* Footer */
+footer{background:#0a0a0a;padding:44px var(--gutter) 28px}
+footer .cols{max-width:1180px;margin:auto;display:grid;grid-template-columns:1.7fr 1fr 1fr 1fr;gap:32px}
+footer img{width:140px;height:auto;margin-left:-4px}
+footer p{color:var(--quiet);margin:12px 0 0;font-size:16px;max-width:22em}
+footer h2{font-size:16px;margin:0 0 8px;color:var(--burst)}
+footer ul{list-style:none;margin:0;padding:0}
+footer li a{display:inline-block;padding:5px 0;text-decoration:none}
+footer li a:hover{color:var(--burst)}
+footer small{display:block;max-width:1180px;margin:32px auto 0;padding-top:18px;border-top:1px solid #2c2c2c;color:var(--quiet);font-size:14px}
+@media(max-width:820px){footer .cols{grid-template-columns:1fr 1fr}footer .cols>div:first-child{grid-column:1/-1}}
+
+/* Text pages */
+.bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 28px;padding:18px var(--gutter)}
+.bar img{width:128px;height:auto}
+.bar nav{display:flex;flex-wrap:wrap;gap:2px 22px}
+.bar nav a{padding:8px 0;text-decoration:none;font-weight:700;font-size:16px}
+.bar nav a:hover,.bar nav [aria-current]{color:var(--burst)}
+.doc{background:#fff;color:#222;color-scheme:light;padding:clamp(40px,6vw,80px) var(--gutter)}
+.doc>*{max-width:680px;margin-inline:auto}
+.doc h1{font-size:clamp(34px,5vw,48px);line-height:1.05;margin-block:0 10px;color:var(--ink)}
+.doc h2{font-size:22px;line-height:1.25;margin-block:36px 8px;color:var(--ink)}
+.doc p,.doc ul{margin-block:0 14px}
+.doc ul{padding-left:22px}
+.doc a{color:#a84700;font-weight:700;text-underline-offset:3px}
+.doc .date{color:#5c5c5c;margin-bottom:28px}
+.lost{min-height:78svh;display:grid;place-content:center;justify-items:center;text-align:center;padding:40px var(--gutter)}
+.lost img{width:180px}
+.lost h1{font-size:clamp(34px,5vw,48px);line-height:1.05;margin:22px 0 10px}
+.lost p{margin:0 0 24px;color:var(--quiet)}
+
+@media(max-width:1060px){
+  .studio{min-height:0;padding-block:40px 48px;gap:20px;justify-items:start}
+  .studio>.mark{position:static;translate:none;width:min(58vw,270px);margin-left:-8px}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
