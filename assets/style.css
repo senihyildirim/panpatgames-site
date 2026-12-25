@@ -27,11 +27,13 @@ a:focus-visible,summary:focus-visible{outline:3px solid var(--burst);outline-off
 /* Home: studio */
 .studio{position:relative;min-height:min(74svh,680px);display:grid;align-content:center;justify-items:end;padding:64px var(--gutter);overflow:hidden}
 .studio>.mark{position:absolute;left:4vw;top:50%;translate:0 -50%;width:min(43vw,620px);height:auto}
-.studio>div{position:relative;width:min(560px,100%)}
+.studio>div:not(.mark){position:relative;width:min(560px,100%)}
+.mark img{width:100%;height:auto}
+.mark .shard{position:absolute;inset:0}
 .studio .logo{width:92%;height:auto;margin-left:-3%}
 .studio p{font-size:clamp(20px,2.2vw,25px);line-height:1.4;margin:22px 0 28px;max-width:26em}
-.shard{transform-origin:418px 436px;animation:pop 5s cubic-bezier(.3,1.6,.5,1) infinite}
-@keyframes pop{0%,88%,100%{transform:none}92%{transform:translate(16px,-17px) scale(1.12)}}
+.shard{transform-origin:74.8% 29.1%;animation:pop 5s cubic-bezier(.3,1.6,.5,1) infinite}
+@keyframes pop{0%,88%,100%{transform:none}92%{transform:translate(3.8%,-5.2%) scale(1.12)}}
 
 /* Home: game */
 .game{position:relative;background:var(--midnight);color:var(--ivory)}
@@ -50,7 +52,11 @@ a:focus-visible,summary:focus-visible{outline:3px solid var(--burst);outline-off
 .follow p{margin:0;color:var(--quiet);font-size:18px;max-width:19em}
 .follow ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:3px}
 .follow a{display:grid;place-items:center;aspect-ratio:1;background:#1c1c1c;color:#8a8a8a;transition:background .15s,color .15s,scale .15s}
-.follow svg{width:30%;height:auto;fill:currentColor}
+.follow i{width:30%;aspect-ratio:1;background:currentColor;-webkit-mask:var(--i) center/contain no-repeat;mask:var(--i) center/contain no-repeat}
+.follow .instagram{--i:url(icon-instagram-256.webp)}
+.follow .x{--i:url(icon-x-256.webp)}
+.follow .linkedin{--i:url(icon-linkedin-256.webp)}
+.follow .reddit{--i:url(icon-reddit-256.webp)}
 .follow a:hover,.follow a:focus-visible{position:relative;z-index:1;scale:1.06;color:#fff}
 .follow .instagram:is(:hover,:focus-visible){background:#d62976}
 .follow .x:is(:hover,:focus-visible){background:#fff;color:#000}
@@ -92,6 +98,6 @@ footer small{display:block;max-width:1180px;margin:32px auto 0;padding-top:18px;
 
 @media(max-width:1060px){
   .studio{min-height:0;padding-block:40px 48px;gap:20px;justify-items:start}
-  .studio>.mark{position:static;translate:none;width:min(58vw,270px);margin-left:-8px}
+  .studio>.mark{position:relative;left:auto;top:auto;translate:none;width:min(58vw,270px);margin-left:-8px}
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
